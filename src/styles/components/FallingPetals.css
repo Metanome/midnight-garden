@@ -1,0 +1,67 @@
+/* ===== FALLING PETALS ===== */
+.falling-petal {
+    position: fixed;
+    width: 12px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.8;
+    z-index: 15;
+    pointer-events: none;
+    animation: petalFall var(--fall-duration, 8s) ease-in-out infinite;
+    animation-delay: var(--fall-delay, 0s);
+}
+
+.falling-petal.blue {
+    background: linear-gradient(135deg, var(--cornflower), var(--sky-blue));
+}
+
+.falling-petal.cyan {
+    background: linear-gradient(135deg, var(--cyan-glow), #a0f0f0);
+}
+
+.falling-petal.periwinkle {
+    background: linear-gradient(135deg, var(--periwinkle), #e8e8ff);
+}
+
+.falling-petal.pink {
+    background: linear-gradient(135deg, var(--soft-pink), #ffd4dc);
+}
+
+@keyframes petalFall {
+    0% {
+        top: -5%;
+        left: var(--start-x, 50%);
+        transform: rotate(0deg) scale(1);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 0.8;
+    }
+
+    25% {
+        left: calc(var(--start-x, 50%) + 5vw);
+        transform: rotate(90deg) scale(0.9);
+    }
+
+    50% {
+        left: calc(var(--start-x, 50%) - 3vw);
+        transform: rotate(180deg) scale(1);
+    }
+
+    75% {
+        left: calc(var(--start-x, 50%) + 4vw);
+        transform: rotate(270deg) scale(0.85);
+    }
+
+    95% {
+        opacity: 0.6;
+    }
+
+    100% {
+        top: 105%;
+        left: calc(var(--start-x, 50%) - 2vw);
+        transform: rotate(360deg) scale(0.7);
+        opacity: 0;
+    }
+}

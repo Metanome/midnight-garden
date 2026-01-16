@@ -1,0 +1,687 @@
+/* ===== FLOWER BASE ===== */
+.flower {
+    position: absolute;
+    /* Changed from relative/flex to absolute for scattered layout */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: bottom center;
+    animation:
+        flowerBloom 2s ease-out forwards,
+        flowerSway var(--sway-duration, 4s) ease-in-out infinite;
+    animation-delay: var(--bloom-delay, 0s), calc(var(--bloom-delay, 0s) + 2s);
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+}
+
+/* Bloom animation on page load */
+@keyframes flowerBloom {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-10deg);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes flowerSway {
+
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+/* Stem */
+.flower-stem {
+    width: 5px;
+    height: var(--stem-height, 120px);
+    background: linear-gradient(90deg, #2d5a27 0%, #4a8b3c 50%, #2d5a27 100%);
+    border-radius: 3px;
+    position: relative;
+    box-shadow: inset 1px 0 2px rgba(0, 0, 0, 0.2);
+    /* Pull stem up to connect with flower head */
+    margin-top: calc(var(--head-size, 40px) * -0.3);
+    z-index: -1;
+}
+
+/* Tulip & Pom Fix */
+.flower.tulip .flower-stem,
+.flower.pom .flower-stem {
+    margin-top: 0;
+}
+
+.flower-stem.thorny::before,
+.flower-stem.thorny::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #3d6930;
+    border-radius: 0 50% 50% 0;
+}
+
+.flower-stem.thorny::before {
+    top: 20%;
+    left: 100%;
+    transform: rotate(-45deg);
+}
+
+.flower-stem.thorny::after {
+    top: 40%;
+    right: 100%;
+    transform: rotate(135deg);
+}
+
+/* Small stem branches */
+.stem-branch {
+    position: absolute;
+    width: 15px;
+    height: 3px;
+    background: linear-gradient(90deg, #4a8b3c, #3d7530);
+    border-radius: 0 3px 3px 0;
+}
+
+.stem-branch.left {
+    right: 100%;
+    transform: rotate(35deg);
+    transform-origin: right center;
+}
+
+.stem-branch.right {
+    left: 100%;
+    transform: rotate(-35deg);
+    transform-origin: left center;
+}
+
+.stem-branch::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    width: 8px;
+    height: 5px;
+    background: radial-gradient(ellipse at center, #4a9045, #3d7530);
+    border-radius: 50%;
+}
+
+.stem-branch.left::after {
+    left: 0;
+}
+
+.stem-branch.right::after {
+    right: 0;
+}
+
+/* Realistic Leaves */
+.flower-leaf-container {
+    position: absolute;
+    transform-origin: center;
+}
+
+.flower-leaf-container.left {
+    left: -28px;
+    transform: rotate(-35deg);
+}
+
+.flower-leaf-container.right {
+    right: -28px;
+    transform: rotate(35deg) scaleX(-1);
+}
+
+.flower-leaf.realistic {
+    width: 30px;
+    height: 14px;
+    background: linear-gradient(135deg,
+            #2d5a27 0%,
+            #3d7a37 30%,
+            #4a9045 50%,
+            #3d7a37 70%,
+            #2d5a27 100%);
+    border-radius: 50% 0 50% 0;
+    position: relative;
+    box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.15),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.leaf-vein {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 70%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.2) 20%, rgba(0, 0, 0, 0.15) 80%, transparent);
+    transform: translateY(-50%);
+}
+
+.leaf-vein::before,
+.leaf-vein::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.leaf-vein::before {
+    top: -3px;
+    left: 30%;
+    transform: rotate(-25deg);
+}
+
+.leaf-vein::after {
+    top: 3px;
+    left: 50%;
+    transform: rotate(25deg);
+}
+
+/* Flower head container */
+.flower-head {
+    position: relative;
+    width: var(--head-size, 50px);
+    height: var(--head-size, 50px);
+    margin-bottom: -5px;
+}
+
+/* ===== SIMPLE 2D FLOWERS ===== */
+
+.simple-flower {
+    position: relative;
+    margin-bottom: -5px;
+}
+
+/* Container for petals - centered in flower, petals rotate around this */
+.petals-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+}
+
+/* Individual petal */
+.simple-petal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 50% 100%;
+    border-radius: 50%;
+    margin-left: -50%;
+    margin-top: -100%;
+    filter: drop-shadow(0 0 3px var(--petal-glow, rgba(100, 149, 237, 0.5)));
+}
+
+/* Yellow center - on top of petals */
+.simple-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 50% 40%,
+            #fff5c0 0%,
+            #ffd700 35%,
+            #daa520 65%,
+            #b8860b 100%);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow:
+        0 0 8px 2px rgba(255, 215, 0, 0.4),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.1),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.4);
+}
+
+/* ===== DAISY-STYLE PETALS (fallback) ===== */
+.flower-head.daisy .petal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin: left center;
+}
+
+.flower-head.daisy .petal.outer {
+    filter: drop-shadow(0 0 4px var(--petal-glow, rgba(100, 149, 237, 0.5)));
+    z-index: 1;
+}
+
+.flower-head.daisy .petal.inner {
+    filter: drop-shadow(0 0 2px var(--petal-glow, rgba(100, 149, 237, 0.3)));
+    z-index: 2;
+    opacity: 0.9;
+}
+
+/* Center of daisy - golden yellow */
+.flower-head.daisy .flower-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 26%;
+    height: 26%;
+    background: radial-gradient(circle at 50% 50%,
+            #fff0a0 0%,
+            #ffd700 30%,
+            #daa520 60%,
+            #b8860b 100%);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow:
+        0 0 8px 2px rgba(255, 215, 0, 0.4),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.15),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+.center-texture {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 55% 40%, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+        radial-gradient(circle at 70% 55%, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+        radial-gradient(circle at 45% 65%, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+}
+
+/* ===== ROSE-STYLE PETALS ===== */
+.flower-head.rose {
+    transform: rotate(-15deg);
+}
+
+.flower-head.rose .rose-petal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+    transform-origin: left center;
+    box-shadow:
+        inset 2px 2px 4px rgba(255, 255, 255, 0.2),
+        inset -1px -1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.flower-head.rose .rose-petal.layer-0 {
+    filter: drop-shadow(0 0 5px var(--petal-glow, rgba(100, 149, 237, 0.5)));
+}
+
+.flower-head.rose .rose-petal.layer-1 {
+    filter: brightness(1.05);
+}
+
+.flower-head.rose .rose-petal.layer-2 {
+    filter: brightness(1.1);
+}
+
+.flower-head.rose .rose-petal.layer-3 {
+    filter: brightness(1.15);
+}
+
+.flower-head.rose .rose-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18%;
+    height: 18%;
+    background: radial-gradient(circle at 50% 50%,
+            #fff0a0 0%,
+            #ffd700 30%,
+            #daa520 60%,
+            #b8860b 100%);
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow:
+        0 0 6px 2px rgba(255, 215, 0, 0.4),
+        inset -1px -1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== TULIP-STYLE PETALS ===== */
+.flower-head.tulip {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.tulip-petal {
+    position: absolute;
+    border-radius: 50% 50% 10% 10% / 70% 70% 30% 30%;
+    box-shadow:
+        inset 3px 0 8px rgba(255, 255, 255, 0.2),
+        inset -3px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.tulip-petal.back {
+    bottom: 0;
+    z-index: 1;
+}
+
+.tulip-petal.back.left {
+    left: 15%;
+    transform: rotate(-8deg);
+}
+
+.tulip-petal.back.right {
+    right: 15%;
+    transform: rotate(8deg);
+}
+
+.tulip-petal.front {
+    bottom: 0;
+    z-index: 2;
+}
+
+.tulip-petal.front.left {
+    left: 20%;
+    transform: rotate(-5deg);
+}
+
+.tulip-petal.front.center {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.tulip-petal.front.right {
+    right: 20%;
+    transform: rotate(5deg);
+}
+
+/* ===== FLOWER VARIETIES (Blue Priority) ===== */
+
+/* Royal Blue - Brightened */
+.flower.royal-blue .petal,
+.flower.royal-blue .simple-petal,
+.flower.royal-blue .rose-petal,
+.flower.royal-blue .tulip-petal,
+.flower.royal-blue .pom-orb {
+    background: linear-gradient(135deg,
+            #4b72e0 0%,
+            var(--royal-blue) 30%,
+            #8aa8e6 60%,
+            #b0c4f5 100%);
+    --petal-glow: rgba(65, 105, 225, 0.7);
+}
+
+/* ===== NEW SHAPES ===== */
+
+/* 1. Default Simple Petal (restored from inline) */
+.simple-petal {
+    border-radius: 50%;
+}
+
+/* Dahlia - Symmetrical Layered Petals */
+.flower-head.dahlia {
+    position: relative;
+    /* Size is dynamic */
+}
+
+.dahlia-petal {
+    position: absolute;
+    /* background set by variant */
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    /* Elongated oval shape */
+    transform-origin: 50% 100%;
+}
+
+/* Creamy White Variant */
+.flower.creamy-white .petal,
+.flower.creamy-white .simple-petal,
+.flower.creamy-white .rose-petal,
+.flower.creamy-white .tulip-petal,
+.flower.creamy-white .dahlia-petal {
+    background: linear-gradient(135deg, #ffffff 0%, #fdfdfd 50%, #f0f0f0 100%);
+    --petal-glow: rgba(255, 255, 255, 0.8);
+}
+
+/* Coral Pink Variant */
+.flower.coral-pink .petal,
+.flower.coral-pink .simple-petal,
+.flower.coral-pink .rose-petal,
+.flower.coral-pink .tulip-petal,
+.flower.coral-pink .dahlia-petal {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    --petal-glow: rgba(255, 154, 158, 0.6);
+}
+
+/* Ensure dahlia-petal is targeted in generic variant colors */
+.flower.royal-blue .dahlia-petal {
+    background: linear-gradient(135deg, #2b60de 0%, var(--royal-blue) 30%, #8aa8e6 60%, #b0c4f5 100%);
+}
+
+.flower.soft-pink .dahlia-petal {
+    background: linear-gradient(135deg, #ffc0cb 0%, var(--soft-pink) 30%, #ffe4e1 60%, #fff0f5 100%);
+}
+
+/* 3. Pom - Glowing Orb */
+.flower-head.pom {
+    position: relative;
+    /* Glow is handled by orb */
+}
+
+.pom-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+            rgba(255, 255, 255, 0.9) 0%,
+            var(--glow-color, #fff) 50%,
+            var(--petal-glow, rgba(255, 255, 255, 0)) 100%);
+
+    box-shadow: 0 0 15px 5px var(--petal-glow, rgba(255, 255, 255, 0.4));
+    filter: blur(0.5px);
+}
+
+/* Pom - Static Dot Pattern */
+.pom-glitter {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.4) 0.5px, transparent 1.5px);
+    background-size: 6px 6px;
+    /* Grid pattern */
+    opacity: 0.8;
+}
+
+@keyframes pomTwinkle {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+}
+
+/* Cornflower - Brightened */
+.flower.cornflower .petal,
+.flower.cornflower .simple-petal,
+.flower.cornflower .rose-petal,
+.flower.cornflower .tulip-petal,
+.flower.cornflower .pom-orb {
+    background: linear-gradient(135deg,
+            #6a95e8 0%,
+            var(--cornflower) 30%,
+            #c4dafa 60%,
+            #e3efff 100%);
+    --petal-glow: rgba(100, 149, 237, 0.7);
+}
+
+/* Midnight Indigo - Brightened highlight for contrast */
+.flower.midnight .petal,
+.flower.midnight .simple-petal,
+.flower.midnight .rose-petal,
+.flower.midnight .tulip-petal,
+.flower.midnight .pom-orb {
+    background: linear-gradient(135deg,
+            #1a1a5e 0%,
+            var(--midnight) 30%,
+            #5252a8 60%,
+            #7a7ad0 100%);
+    --petal-glow: rgba(25, 25, 112, 0.7);
+}
+
+/* Cyan Glow - Brightened */
+.flower.cyan-glow .petal,
+.flower.cyan-glow .simple-petal,
+.flower.cyan-glow .rose-petal,
+.flower.cyan-glow .tulip-petal,
+.flower.cyan-glow .pom-orb {
+    background: linear-gradient(135deg,
+            #20cbd0 0%,
+            var(--cyan-glow) 30%,
+            #a0f0f0 60%,
+            #d0ffff 100%);
+    --petal-glow: rgba(0, 206, 209, 0.8);
+}
+
+/* Periwinkle - Lighter start */
+.flower.periwinkle .petal,
+.flower.periwinkle .simple-petal,
+.flower.periwinkle .rose-petal,
+.flower.periwinkle .tulip-petal,
+.flower.periwinkle .pom-orb {
+    background: linear-gradient(135deg,
+            #c4c4f0 0%,
+            var(--periwinkle) 30%,
+            #f0f0ff 60%,
+            #ffffff 100%);
+    --petal-glow: rgba(204, 204, 255, 0.6);
+}
+
+/* Sky Blue - Brighter */
+.flower.sky-blue .petal,
+.flower.sky-blue .simple-petal,
+.flower.sky-blue .rose-petal,
+.flower.sky-blue .tulip-petal,
+.flower.sky-blue .pom-orb {
+    background: linear-gradient(135deg,
+            #7ecdf0 0%,
+            var(--sky-blue) 30%,
+            #d0f0ff 60%,
+            #f0fbff 100%);
+    --petal-glow: rgba(135, 206, 235, 0.6);
+}
+
+/* Deep Sapphire - More luminous */
+.flower.deep-sapphire .petal,
+.flower.deep-sapphire .simple-petal,
+.flower.deep-sapphire .rose-petal,
+.flower.deep-sapphire .tulip-petal,
+.flower.deep-sapphire .pom-orb {
+    background: linear-gradient(135deg,
+            #1e56b8 0%,
+            var(--deep-sapphire) 30%,
+            #6a9fe8 60%,
+            #9cc5ff 100%);
+    --petal-glow: rgba(15, 82, 186, 0.7);
+}
+
+/* Steel Blue - Metallic shine */
+.flower.steel-blue .petal,
+.flower.steel-blue .simple-petal,
+.flower.steel-blue .rose-petal,
+.flower.steel-blue .tulip-petal,
+.flower.steel-blue .pom-orb {
+    background: linear-gradient(135deg,
+            #5a88b0 0%,
+            var(--steel-blue) 30%,
+            #8ab5d8 60%,
+            #b8d8f0 100%);
+    --petal-glow: rgba(70, 130, 180, 0.6);
+}
+
+/* Dodger Blue - Vivid */
+.flower.dodger-blue .petal,
+.flower.dodger-blue .simple-petal,
+.flower.dodger-blue .rose-petal,
+.flower.dodger-blue .tulip-petal,
+.flower.dodger-blue .pom-orb {
+    background: linear-gradient(135deg,
+            #3590f0 0%,
+            var(--dodger-blue) 30%,
+            #80c0ff 60%,
+            #b0d8ff 100%);
+    --petal-glow: rgba(30, 144, 255, 0.7);
+}
+
+/* Non-blue varieties */
+.flower.lavender .petal,
+.flower.lavender .simple-petal,
+.flower.lavender .rose-petal,
+.flower.lavender .tulip-petal,
+.flower.lavender .pom-orb {
+    background: linear-gradient(135deg,
+            #c8c8e8 0%,
+            var(--lavender) 30%,
+            #f5f5ff 60%,
+            #ffffff 100%);
+    --petal-glow: rgba(230, 230, 250, 0.5);
+}
+
+.flower.soft-pink .petal,
+.flower.soft-pink .simple-petal,
+.flower.soft-pink .rose-petal,
+.flower.soft-pink .tulip-petal,
+.flower.soft-pink .pom-orb {
+    background: linear-gradient(135deg,
+            #e89098 0%,
+            var(--soft-pink) 30%,
+            #ffd4dc 60%,
+            #ffe8ec 100%);
+    --petal-glow: rgba(255, 182, 193, 0.5);
+}
+
+.flower.peach .petal,
+.flower.peach .simple-petal,
+.flower.peach .rose-petal,
+.flower.peach .tulip-petal,
+.flower.peach .pom-orb {
+    background: linear-gradient(135deg,
+            #e8b890 0%,
+            var(--peach) 30%,
+            #ffe8d0 60%,
+            #fff5ea 100%);
+    --petal-glow: rgba(255, 218, 185, 0.4);
+}
+
+.flower.soft-yellow .petal,
+.flower.soft-yellow .simple-petal,
+.flower.soft-yellow .rose-petal,
+.flower.soft-yellow .tulip-petal,
+.flower.soft-yellow .pom-orb {
+    background: linear-gradient(135deg,
+            #e8e0a0 0%,
+            var(--soft-yellow) 30%,
+            #fffde0 60%,
+            #fffff5 100%);
+    --petal-glow: rgba(255, 250, 205, 0.4);
+}
+
+/* ===== WIND EFFECT FOR FLOWERS ===== */
+/* Wind effect uses filter instead of transform to not interfere with existing animation */
+:root.wind-gusting .flower {
+    filter: drop-shadow(calc(var(--wind-direction, 1) * var(--wind-strength, 0) * 2px) 0 0 rgba(0, 0, 0, 0.05));
+}

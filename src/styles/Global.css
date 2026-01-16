@@ -1,0 +1,64 @@
+:root {
+    --sky-top: #0a0a1a;
+    --sky-mid: #0d1b2a;
+    --sky-bottom: #1b263b;
+    --grass-dark: #0d2818;
+    --grass-light: #1a4d2e;
+
+    /* Blue flower palette (priority) */
+    --royal-blue: #2b60de;
+    /* Richer true blue */
+    --cornflower: #6495ED;
+    --midnight: #0033aa;
+    /* Changed from #191970 (too dark/purple) to deep vibrant blue */
+    --cyan-glow: #00CED1;
+    --periwinkle: #CCCCFF;
+    --sky-blue: #87CEEB;
+    --deep-sapphire: #0044cc;
+    /* Richer blue */
+    --steel-blue: #4682B4;
+    --dodger-blue: #1E90FF;
+
+    /* Other flower colors */
+    --lavender: #E6E6FA;
+    --soft-pink: #FFB6C1;
+    --peach: #FFDAB9;
+    --soft-yellow: #FFFACD;
+}
+
+body.day-mode {
+    --sky-top: #87CEEB;
+    --sky-mid: #B0E0FF;
+    --sky-bottom: #E0F6FF;
+    --grass-dark: #2d5a27;
+    --grass-light: #5fa855;
+
+    /* Brighter flowers for day */
+    --royal-blue: #4169E1;
+    --midnight: #191970;
+
+    /* Adjust glow to be less intense in daylight */
+    --petal-glow: rgba(255, 255, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: linear-gradient(180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 50%,
+            var(--sky-bottom) 100%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}

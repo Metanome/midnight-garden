@@ -1,0 +1,921 @@
+/* ===== BUTTERFLY ===== */
+.butterfly {
+    position: fixed;
+    z-index: 20;
+    animation: butterflyFlight var(--flight-duration, 20s) ease-in-out infinite;
+    animation-delay: var(--flight-delay, 0s);
+    /* Fixed container size for stability */
+    width: 40px;
+    height: 40px;
+}
+
+/* Wings - Absolutely centered */
+.butterfly-wings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Distinct pivot point */
+    display: flex;
+    gap: 4px;
+    z-index: 1;
+}
+
+/* Body - Absolutely centered */
+.butterfly-body {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 16px;
+    background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e);
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Butterfly head */
+.butterfly-body::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: #1a1a2e;
+    border-radius: 50%;
+}
+
+/* Wing base styles */
+.wing {
+    width: 25px;
+    height: 35px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: wingFlap 0.15s ease-in-out infinite alternate;
+}
+
+.wing.left {
+    transform-origin: center right;
+    background: linear-gradient(135deg, var(--cyan-glow), var(--royal-blue));
+    box-shadow: 0 0 10px 2px rgba(0, 206, 209, 0.5);
+}
+
+.wing.right {
+    transform-origin: center left;
+    background: linear-gradient(-135deg, var(--cyan-glow), var(--royal-blue));
+    box-shadow: 0 0 10px 2px rgba(0, 206, 209, 0.5);
+    animation-delay: 0.075s;
+    animation-name: wingFlapRight;
+}
+
+.wing::after {
+    content: '';
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 40%;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+/* Flapping Animations - Simple and effective */
+@keyframes wingFlap {
+    0% {
+        transform: rotateY(0deg) rotateX(10deg);
+    }
+
+    100% {
+        transform: rotateY(50deg) rotateX(-10deg);
+    }
+}
+
+@keyframes wingFlapRight {
+    0% {
+        transform: rotateY(0deg) rotateX(10deg);
+    }
+
+    100% {
+        transform: rotateY(-50deg) rotateX(-10deg);
+    }
+}
+
+@keyframes butterflyFlight {
+    0% {
+        left: -50px;
+        top: 55%;
+        transform: rotate(5deg);
+    }
+
+    5% {
+        left: 5%;
+        top: 50%;
+        transform: rotate(-15deg);
+    }
+
+    12% {
+        left: 12%;
+        top: 58%;
+        transform: rotate(20deg);
+    }
+
+    18% {
+        left: 20%;
+        top: 42%;
+        transform: rotate(-10deg);
+    }
+
+    25% {
+        left: 28%;
+        top: 52%;
+        transform: rotate(15deg);
+    }
+
+    32% {
+        left: 35%;
+        top: 38%;
+        transform: rotate(-25deg);
+    }
+
+    40% {
+        left: 45%;
+        top: 48%;
+        transform: rotate(8deg);
+    }
+
+    48% {
+        left: 52%;
+        top: 35%;
+        transform: rotate(-18deg);
+    }
+
+    55% {
+        left: 60%;
+        top: 55%;
+        transform: rotate(22deg);
+    }
+
+    63% {
+        left: 68%;
+        top: 40%;
+        transform: rotate(-12deg);
+    }
+
+    72% {
+        left: 78%;
+        top: 50%;
+        transform: rotate(10deg);
+    }
+
+    82% {
+        left: 88%;
+        top: 38%;
+        transform: rotate(-20deg);
+    }
+
+    92% {
+        left: 98%;
+        top: 48%;
+        transform: rotate(5deg);
+    }
+
+    100% {
+        left: calc(100% + 50px);
+        top: 52%;
+        transform: rotate(0deg);
+    }
+}
+
+.butterfly.path-2 {
+    animation-name: butterflyFlight2;
+}
+
+@keyframes butterflyFlight2 {
+    0% {
+        right: -50px;
+        left: auto;
+        top: 40%;
+        transform: rotate(-5deg) scaleX(-1);
+    }
+
+    8% {
+        right: 8%;
+        top: 50%;
+        transform: rotate(18deg) scaleX(-1);
+    }
+
+    16% {
+        right: 18%;
+        top: 35%;
+        transform: rotate(-22deg) scaleX(-1);
+    }
+
+    25% {
+        right: 28%;
+        top: 55%;
+        transform: rotate(12deg) scaleX(-1);
+    }
+
+    35% {
+        right: 38%;
+        top: 42%;
+        transform: rotate(-15deg) scaleX(-1);
+    }
+
+    45% {
+        right: 48%;
+        top: 58%;
+        transform: rotate(25deg) scaleX(-1);
+    }
+
+    55% {
+        right: 58%;
+        top: 38%;
+        transform: rotate(-8deg) scaleX(-1);
+    }
+
+    68% {
+        right: 72%;
+        top: 52%;
+        transform: rotate(18deg) scaleX(-1);
+    }
+
+    80% {
+        right: 85%;
+        top: 45%;
+        transform: rotate(-12deg) scaleX(-1);
+    }
+
+    92% {
+        right: 95%;
+        top: 55%;
+        transform: rotate(8deg) scaleX(-1);
+    }
+
+    100% {
+        right: calc(100% + 50px);
+        top: 48%;
+        transform: rotate(0deg) scaleX(-1);
+    }
+}
+
+.butterfly.path-3 {
+    animation-name: butterflyFlight3;
+}
+
+/* Path 3 - figure-8 looping pattern staying in view */
+@keyframes butterflyFlight3 {
+    0% {
+        left: 25%;
+        top: 55%;
+        transform: rotate(0deg);
+    }
+
+    8% {
+        left: 35%;
+        top: 45%;
+        transform: rotate(25deg);
+    }
+
+    17% {
+        left: 50%;
+        top: 38%;
+        transform: rotate(-15deg);
+    }
+
+    25% {
+        left: 65%;
+        top: 45%;
+        transform: rotate(20deg);
+    }
+
+    33% {
+        left: 72%;
+        top: 55%;
+        transform: rotate(-10deg);
+    }
+
+    42% {
+        left: 65%;
+        top: 62%;
+        transform: rotate(-30deg);
+    }
+
+    50% {
+        left: 50%;
+        top: 58%;
+        transform: rotate(15deg);
+    }
+
+    58% {
+        left: 35%;
+        top: 62%;
+        transform: rotate(-20deg);
+    }
+
+    67% {
+        left: 28%;
+        top: 55%;
+        transform: rotate(25deg);
+    }
+
+    75% {
+        left: 35%;
+        top: 45%;
+        transform: rotate(-15deg);
+    }
+
+    83% {
+        left: 45%;
+        top: 40%;
+        transform: rotate(10deg);
+    }
+
+    92% {
+        left: 35%;
+        top: 50%;
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        left: 25%;
+        top: 55%;
+        transform: rotate(0deg);
+    }
+}
+
+/* Butterfly color variations */
+.butterfly.purple .wing.left,
+.butterfly.purple .wing.right {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    box-shadow: 0 0 10px 2px rgba(155, 89, 182, 0.5);
+}
+
+.butterfly.pink .wing.left,
+.butterfly.pink .wing.right {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    box-shadow: 0 0 10px 2px rgba(255, 107, 157, 0.5);
+}
+
+/* ===== FIREFLIES ===== */
+.firefly {
+    position: fixed;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #fffacd, #ffd700);
+    border-radius: 50%;
+    z-index: 18;
+    animation: fireflyFloat var(--float-duration, 10s) ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+    box-shadow: 0 0 8px 3px rgba(255, 250, 205, 0.6), 0 0 15px 5px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes fireflyFloat {
+    0% {
+        left: var(--start-x, 20%);
+        top: var(--start-y, 60%);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    25% {
+        left: calc(var(--start-x, 20%) + 8vw);
+        top: calc(var(--start-y, 60%) - 10vh);
+        opacity: 0.3;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    50% {
+        left: calc(var(--start-x, 20%) + 3vw);
+        top: calc(var(--start-y, 60%) - 5vh);
+    }
+
+    65% {
+        opacity: 0.4;
+    }
+
+    75% {
+        left: calc(var(--start-x, 20%) - 5vw);
+        top: calc(var(--start-y, 60%) - 8vh);
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 0.5;
+    }
+
+    100% {
+        left: var(--start-x, 20%);
+        top: var(--start-y, 60%);
+        opacity: 0;
+    }
+}
+
+/* ===== LADYBUG ===== */
+.ladybug {
+    position: fixed;
+    z-index: 17;
+    left: -50px;
+    bottom: var(--bottom-offset, 20vh);
+    width: 0;
+    height: 0;
+    /* Animation settings */
+    animation-duration: var(--crawl-duration, 30s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-delay: var(--crawl-delay, 0s);
+}
+
+.ladybug.direction-right {
+    animation-name: ladybugCrawlRight;
+}
+
+.ladybug.direction-left {
+    animation-name: ladybugCrawlLeft;
+}
+
+
+
+.ladybug-body {
+    width: 16px;
+    height: 20px;
+    background: radial-gradient(circle at 50% 40%, #e74c3c, #c0392b);
+    border-radius: 50%;
+    position: relative;
+    /* Remove box-shadow from body to avoid flying shadow */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+
+    /* Jump Animation */
+    transform-origin: bottom center;
+    animation: ladybugHop 4s ease-in-out infinite;
+    animation-delay: var(--crawl-delay, 0s);
+}
+
+/* Ladybug spots */
+.ladybug-body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 30% 35%, #1a1a1a 3px, transparent 3px),
+        radial-gradient(circle at 70% 35%, #1a1a1a 3px, transparent 3px),
+        radial-gradient(circle at 50% 55%, #1a1a1a 2.5px, transparent 2.5px),
+        radial-gradient(circle at 35% 70%, #1a1a1a 2px, transparent 2px),
+        radial-gradient(circle at 65% 70%, #1a1a1a 2px, transparent 2px);
+    border-radius: 50%;
+}
+
+/* Ladybug head */
+.ladybug-body::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 8px;
+    background: #1a1a1a;
+    border-radius: 50%;
+}
+
+/* Ladybug center line */
+.ladybug-line {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 12px;
+    background: #1a1a1a;
+}
+
+/* Ladybug Antennae (Restored) */
+.ladybug-antennae {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 6px;
+    z-index: 1;
+}
+
+.ladybug-antennae::before,
+.ladybug-antennae::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 1px;
+    height: 5px;
+    background: #1a1a1a;
+    transform-origin: bottom center;
+}
+
+.ladybug-antennae::before {
+    left: 0;
+    transform: rotate(-30deg);
+}
+
+.ladybug-antennae::after {
+    right: 0;
+    transform: rotate(30deg);
+}
+
+/* Linear Crawl Animations */
+@keyframes ladybugCrawlRight {
+    0% {
+        left: -50px;
+        transform: rotate(90deg);
+    }
+
+    100% {
+        left: 100%;
+        transform: rotate(90deg);
+    }
+}
+
+@keyframes ladybugCrawlLeft {
+    0% {
+        left: 100%;
+        transform: rotate(-90deg);
+    }
+
+    100% {
+        left: -50px;
+        transform: rotate(-90deg);
+    }
+}
+
+/* Path variant 2 */
+.ladybug.path-2 {
+    animation-name: ladybugWander2;
+}
+
+/* Path variant 3 */
+.ladybug.path-3 {
+    animation-name: ladybugWander3;
+}
+
+.ladybug-body {
+    width: 16px;
+    height: 20px;
+    background: radial-gradient(circle at 50% 40%, #e74c3c, #c0392b);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Ladybug spots */
+.ladybug-body::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 30% 35%, #1a1a1a 3px, transparent 3px),
+        radial-gradient(circle at 70% 35%, #1a1a1a 3px, transparent 3px),
+        radial-gradient(circle at 50% 55%, #1a1a1a 2.5px, transparent 2.5px),
+        radial-gradient(circle at 35% 70%, #1a1a1a 2px, transparent 2px),
+        radial-gradient(circle at 65% 70%, #1a1a1a 2px, transparent 2px);
+    border-radius: 50%;
+}
+
+/* Ladybug head */
+.ladybug-body::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 8px;
+    background: #1a1a1a;
+    border-radius: 50%;
+}
+
+/* Ladybug center line */
+.ladybug-line {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 12px;
+    background: #1a1a1a;
+}
+
+
+/* ===== DRAGONFLY ===== */
+.dragonfly {
+    position: fixed;
+    z-index: 19;
+    /* Fixed container for stability */
+    width: 60px;
+    height: 60px;
+    animation: dragonflyFlight var(--flight-duration, 18s) linear infinite;
+    animation-delay: var(--flight-delay, 0s);
+}
+
+/* Body - Absolutely Centered & Neon */
+/* Body - Rigidly Centered 4px Column */
+.dragonfly-body {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-left: -2px;
+    /* Rigid centering */
+    transform: translateY(-50%);
+    /* Only Y transform */
+    width: 4px;
+    height: 45px;
+    /* Neon Cyber Gradient */
+    background: linear-gradient(to bottom, #00ffff, #00ffaa, #008080);
+    border-radius: 4px;
+    box-shadow: 0 0 8px 1px rgba(0, 255, 255, 0.4);
+    z-index: 2;
+}
+
+/* Head */
+.dragonfly-body::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    background: #e0ffff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(0, 255, 255, 0.6);
+}
+
+/* Wings Container - Duplicate 4px Column for Anchor */
+.dragonfly-wings {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin-left: -2px;
+    /* Matches body exactly */
+    width: 4px;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Common Wing Style - Slender & Iridescent */
+.dragonfly-wing {
+    position: absolute;
+    width: 45px;
+    height: 6px;
+    background: rgba(200, 255, 255, 0.15);
+    border: 1px solid rgba(150, 255, 255, 0.3);
+    border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+    box-shadow: 0 0 5px rgba(0, 255, 255, 0.2);
+}
+
+/* Top Wings */
+.dragonfly-wing.left-top {
+    right: 100%;
+    /* Attach to outside left edge */
+    top: 50%;
+    margin-top: -15px;
+    transform-origin: right center;
+    animation: dragonWingFlap 0.08s ease-in-out infinite alternate;
+}
+
+.dragonfly-wing.right-top {
+    left: 100%;
+    /* Attach to outside right edge */
+    top: 50%;
+    margin-top: -15px;
+    transform-origin: left center;
+    animation: dragonWingFlapRight 0.08s ease-in-out infinite alternate;
+}
+
+/* Bottom Wings */
+.dragonfly-wing.left-bottom {
+    right: 100%;
+    /* Attach to outside left edge */
+    top: 50%;
+    margin-top: -6px;
+    width: 38px;
+    transform-origin: right center;
+    animation: dragonWingFlap 0.08s ease-in-out infinite alternate-reverse;
+}
+
+.dragonfly-wing.right-bottom {
+    left: 100%;
+    /* Attach to outside right edge */
+    top: 50%;
+    margin-top: -6px;
+    width: 38px;
+    transform-origin: left center;
+    animation: dragonWingFlapRight 0.08s ease-in-out infinite alternate-reverse;
+    animation-delay: 0.05s;
+}
+
+/* Rapid Vibration Flap - Left */
+@keyframes dragonWingFlap {
+    0% {
+        transform: rotate(-10deg);
+    }
+
+    100% {
+        transform: rotate(30deg);
+    }
+}
+
+/* Rapid Vibration Flap - Right */
+@keyframes dragonWingFlapRight {
+    0% {
+        transform: rotate(10deg);
+    }
+
+    100% {
+        transform: rotate(-30deg);
+    }
+}
+
+/* Dragonflies dart quickly, hover, then dart again */
+@keyframes dragonflyFlight {
+    0% {
+        left: 15%;
+        top: 42%;
+        transform: rotate(0deg);
+    }
+
+    /* Quick dart */
+    5% {
+        left: 25%;
+        top: 38%;
+        transform: rotate(35deg);
+    }
+
+    /* Hover */
+    15% {
+        left: 28%;
+        top: 40%;
+        transform: rotate(5deg);
+    }
+
+    18% {
+        left: 27%;
+        top: 42%;
+        transform: rotate(-5deg);
+    }
+
+    /* Quick dart diagonally */
+    25% {
+        left: 45%;
+        top: 52%;
+        transform: rotate(-40deg);
+    }
+
+    /* Hover and look around */
+    35% {
+        left: 48%;
+        top: 50%;
+        transform: rotate(10deg);
+    }
+
+    38% {
+        left: 46%;
+        top: 48%;
+        transform: rotate(-15deg);
+    }
+
+    /* Quick dart upward */
+    45% {
+        left: 62%;
+        top: 35%;
+        transform: rotate(45deg);
+    }
+
+    /* Hover */
+    55% {
+        left: 65%;
+        top: 38%;
+        transform: rotate(-8deg);
+    }
+
+    58% {
+        left: 63%;
+        top: 36%;
+        transform: rotate(12deg);
+    }
+
+    /* Quick dart back */
+    68% {
+        left: 50%;
+        top: 48%;
+        transform: rotate(-50deg);
+    }
+
+    /* Hover */
+    78% {
+        left: 48%;
+        top: 45%;
+        transform: rotate(5deg);
+    }
+
+    /* Quick dart to start */
+    88% {
+        left: 25%;
+        top: 40%;
+        transform: rotate(-35deg);
+    }
+
+    /* Settle back */
+    100% {
+        left: 15%;
+        top: 42%;
+        transform: rotate(0deg);
+    }
+}
+
+/* Jump Physics Animations */
+@keyframes ladybugHop {
+
+    0%,
+    20% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(2px) scale(1.1, 0.9);
+    }
+
+    30% {
+        transform: translateY(-5px) scale(0.9, 1.1) rotate(-10deg);
+    }
+
+    40% {
+        transform: translateY(-50px) rotate(15deg);
+    }
+
+    50% {
+        transform: translateY(0) scale(1.2, 0.8) rotate(0deg);
+    }
+
+    55% {
+        transform: translateY(0) scale(1, 1);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ===== DAY MODE ADJUSTMENTS ===== */
+/* Butterflies: Brighter, more saturated colors, reduced glow */
+body.day-mode .wing.left {
+    background: linear-gradient(135deg, #4ECDC4, #2980B9);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body.day-mode .wing.right {
+    background: linear-gradient(-135deg, #4ECDC4, #2980B9);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body.day-mode .butterfly.purple .wing.left,
+body.day-mode .butterfly.purple .wing.right {
+    background: linear-gradient(135deg, #9B59B6, #8E44AD);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body.day-mode .butterfly.pink .wing.left,
+body.day-mode .butterfly.pink .wing.right {
+    background: linear-gradient(135deg, #FF6B9D, #E91E63);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body.day-mode .butterfly-body {
+    background: linear-gradient(to bottom, #2C3E50, #34495E, #2C3E50);
+}
+
+/* Dragonflies: Natural teal/green, reduced neon glow */
+body.day-mode .dragonfly-body {
+    background: linear-gradient(to bottom, #1ABC9C, #16A085, #0E6655);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.day-mode .dragonfly-body::before {
+    background: #A3E4D7;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+body.day-mode .dragonfly-wing {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(200, 200, 200, 0.5);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}

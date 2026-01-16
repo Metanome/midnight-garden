@@ -1,0 +1,179 @@
+/* ===== GRASS / GROUND ===== */
+.ground {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 22vh;
+    background: linear-gradient(180deg,
+            var(--grass-light) 0%,
+            var(--grass-dark) 100%);
+    z-index: 5;
+}
+
+.grass-blade {
+    position: absolute;
+    bottom: 100%;
+    width: 4px;
+    background: linear-gradient(to top,
+            var(--grass-dark) 0%,
+            var(--grass-light) 40%,
+            #5fa855 100%);
+    border-radius: 50% 50% 0 0;
+    transform-origin: bottom center;
+    animation: grassSway 3s ease-in-out infinite;
+    opacity: 0.9;
+}
+
+.grass-blade::before {
+    content: '';
+    position: absolute;
+    bottom: 30%;
+    left: 100%;
+    width: 8px;
+    height: 3px;
+    background: linear-gradient(to right, var(--grass-light), transparent);
+    border-radius: 0 50% 50% 0;
+    transform: rotate(-15deg);
+}
+
+@keyframes grassSway {
+
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+/* Grass tufts scattered across ground */
+.grass-tuft {
+    position: absolute;
+    background: linear-gradient(to top,
+            #2d5a27 0%,
+            #4a8b3c 60%,
+            #5fa855 100%);
+    border-radius: 50% 50% 0 0;
+    transform-origin: bottom center;
+    animation: tuftSway 3.5s ease-in-out infinite;
+    opacity: 0.85;
+}
+
+.grass-tuft::before,
+.grass-tuft::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 60%;
+    height: 80%;
+    background: inherit;
+    border-radius: 50% 50% 0 0;
+}
+
+.grass-tuft::before {
+    left: -50%;
+    transform: rotate(-20deg);
+}
+
+.grass-tuft::after {
+    right: -50%;
+    transform: rotate(20deg);
+}
+
+@keyframes tuftSway {
+
+    0%,
+    100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+/* Tiny flowers scattered in grass */
+.grass-flower {
+    position: absolute;
+    width: 2px;
+    /* height set inline */
+    background: linear-gradient(to top, var(--grass-dark), var(--grass-light));
+    transform-origin: bottom center;
+    transform: translateY(-100%);
+    /* Base of stem is at the 'top' coordinate */
+    z-index: 2;
+    animation: floatingFlower 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Flower Head (Petals) */
+.grass-flower::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: var(--head-size, 6px);
+    height: var(--head-size, 6px);
+    background: var(--glow-color, #fff);
+    border-radius: 50%;
+    /* Use margin for centering */
+    margin-left: calc(var(--head-size, 6px) * -0.5);
+    margin-bottom: calc(var(--head-size, 6px) * -0.5);
+    /* Restore the Petal Shadows */
+    box-shadow:
+        0 -3px 0 var(--glow-color, #fff),
+        3px -1px 0 var(--glow-color, #fff),
+        2px 3px 0 var(--glow-color, #fff),
+        -2px 3px 0 var(--glow-color, #fff),
+        -3px -1px 0 var(--glow-color, #fff),
+        0 0 4px 2px rgba(255, 255, 255, 0.4);
+}
+
+/* Yellow Center */
+.grass-flower::after {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    /* Match head size exactly to ensure perfect square aspect ratio */
+    width: var(--head-size, 6px);
+    height: var(--head-size, 6px);
+    background: #ffd700;
+    border-radius: 50%;
+    /* Center with margin, then Scale down to 40% size */
+    /* This avoids sub-pixel rounding errors from calc(size * 0.4) */
+    margin-left: calc(var(--head-size, 6px) * -0.5);
+    margin-bottom: calc(var(--head-size, 6px) * -0.5);
+    transform: scale(0.4);
+    box-shadow: 0 0 2px rgba(255, 215, 0, 0.6);
+    z-index: 3;
+}
+
+@keyframes floatingFlower {
+
+    0%,
+    100% {
+        transform: translateY(-100%) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-100%) rotate(3deg);
+    }
+}
+
+/* ===== GARDEN CONTAINER ===== */
+.garden {
+    position: absolute;
+    /* Matches ground overlap area */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25vh;
+    /* Reduced height to focus on ground */
+    z-index: 10;
+    /* Allow clicking if we add interactions, but pointer-events: none might be safer if we want clicks to pass through empty space */
+    pointer-events: none;
+}
