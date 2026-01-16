@@ -4,8 +4,6 @@ An interactive, animated garden simulation built with React and pure CSS. Watch 
 
 **[View Live Demo](https://metanome.github.io/midnight-garden/)**
 
-![Midnight Garden Preview](https://via.placeholder.com/800x400?text=Add+Screenshot+Here)
-
 ## Features
 
 - **Day/Night Cycle** – Click the celestial body to toggle between a peaceful night and a sunny day
