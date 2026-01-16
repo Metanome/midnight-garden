@@ -2,6 +2,8 @@
 
 An interactive, animated garden simulation built with React and pure CSS. Watch flowers sway, butterflies flutter, and fireflies glow under a starlit sky — or click the moon to bring the sun and transform the scene into a bright summer day.
 
+**[View Live Demo](https://metanome.github.io/midnight-garden/)**
+
 ![Midnight Garden Preview](https://via.placeholder.com/800x400?text=Add+Screenshot+Here)
 
 ## Features
@@ -32,7 +34,7 @@ An interactive, animated garden simulation built with React and pure CSS. Watch 
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/midnight-garden.git
+git clone https://github.com/Metanome/midnight-garden.git
 cd midnight-garden
 
 # Install dependencies
