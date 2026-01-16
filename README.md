@@ -68,7 +68,3 @@ src/
 - **Colors**: Edit CSS variables in `src/styles/Global.css`
 - **Flower Count**: Adjust the loop in `src/components/FlowerBed.tsx`
 - **Animation Speeds**: Modify `--sway-duration`, `--flight-duration` etc. in component styles
-
-## License
-
-This project is licensed under the GNU General Public License v3.0. See the [LICENSE](LICENSE) file for details.
